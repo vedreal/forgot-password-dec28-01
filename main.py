@@ -10,8 +10,10 @@ LINE = (
 
 
 def main() -> None:
-    # Gate self-check: UTF-8 text of 1 to 140 characters, not only whitespace.
-    assert 1 <= len(LINE) <= 140 and LINE.strip(), "entry fails the gate"
+    # Gate self-check: UTF-8 text of 1 to 140 characters, one line,
+    # not only whitespace (the harness gate for this bounty).
+    assert 1 <= len(LINE) <= 140, "entry fails the length gate"
+    assert LINE.strip() and "\n" not in LINE, "entry fails the one-line gate"
     target = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(LINE, encoding="utf-8")
